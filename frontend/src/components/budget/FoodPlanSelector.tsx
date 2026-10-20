@@ -13,6 +13,11 @@ interface FoodPlanSelectorProps {
   onSelectAny?: () => void
 }
 
+const SELECTED_CLASS =
+  'border-sky-500 bg-sky-50/70 ring-2 ring-sky-500/25 shadow-md shadow-sky-900/5'
+const UNSELECTED_CLASS =
+  'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'
+
 /** Single-choice food plan cards (Any / Budget / Standard / Premium). */
 export function FoodPlanSelector({
   foodPlans,
@@ -34,22 +39,13 @@ export function FoodPlanSelector({
           type="button"
           onClick={onSelectAny}
           aria-pressed={anySelected}
-          className={`flex flex-col gap-2 rounded-xl border p-5 text-left transition-colors ${
-            anySelected
-              ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-500/30'
-              : 'border-slate-200 bg-white hover:bg-slate-50'
+          className={`flex flex-col gap-2 rounded-2xl border p-5 text-left transition-all ${
+            anySelected ? SELECTED_CLASS : UNSELECTED_CLASS
           }`}
         >
           <span className="flex items-center justify-between gap-3">
-            <span className="text-base font-semibold text-slate-900">Any plan</span>
-            <span
-              aria-hidden="true"
-              className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
-                anySelected ? 'border-sky-600 bg-sky-600' : 'border-slate-300 bg-white'
-              }`}
-            >
-              {anySelected ? <span className="h-2 w-2 rounded-full bg-white" /> : null}
-            </span>
+            <span className="font-display text-base font-bold text-slate-900">Any plan</span>
+            <RadioDot selected={anySelected} />
           </span>
           <span className="text-sm text-slate-600">
             Let the optimizer weigh every plan against your budget.
@@ -65,35 +61,39 @@ export function FoodPlanSelector({
             type="button"
             onClick={() => onSelect(plan.id)}
             aria-pressed={selected}
-            className={`flex flex-col gap-2 rounded-xl border p-5 text-left transition-colors ${
-              selected
-                ? 'border-sky-500 bg-sky-50 ring-2 ring-sky-500/30'
-                : 'border-slate-200 bg-white hover:bg-slate-50'
+            className={`flex flex-col gap-2 rounded-2xl border p-5 text-left transition-all ${
+              selected ? SELECTED_CLASS : UNSELECTED_CLASS
             }`}
           >
             <span className="flex items-center justify-between gap-3">
-              <span className="text-base font-semibold text-slate-900">{plan.name}</span>
-              <span
-                aria-hidden="true"
-                className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
-                  selected ? 'border-sky-600 bg-sky-600' : 'border-slate-300 bg-white'
-                }`}
-              >
-                {selected ? <span className="h-2 w-2 rounded-full bg-white" /> : null}
-              </span>
+              <span className="font-display text-base font-bold text-slate-900">{plan.name}</span>
+              <RadioDot selected={selected} />
             </span>
             {plan.perPersonPerDay > 0 ? (
-              <span className="text-sm font-semibold text-sky-700">
+              <span className="text-sm font-bold text-sky-700">
                 {formatINR(plan.perPersonPerDay)}
                 <span className="font-normal text-slate-500"> / person / day</span>
               </span>
             ) : null}
             {plan.description ? (
-              <span className="text-sm text-slate-600">{plan.description}</span>
+              <span className="text-sm leading-relaxed text-slate-600">{plan.description}</span>
             ) : null}
           </button>
         )
       })}
     </div>
+  )
+}
+
+function RadioDot({ selected }: { selected: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+        selected ? 'border-sky-600 bg-sky-600' : 'border-slate-300 bg-white'
+      }`}
+    >
+      {selected ? <span className="h-2 w-2 rounded-full bg-white" /> : null}
+    </span>
   )
 }

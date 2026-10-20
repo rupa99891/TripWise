@@ -23,67 +23,76 @@ export function OptimizerRecommendationCard({
 }: OptimizerRecommendationCardProps) {
   return (
     <article
-      className={`flex flex-col gap-4 overflow-hidden rounded-xl border bg-white shadow-sm transition-colors ${
-        isSelected ? 'border-sky-500 ring-2 ring-sky-500/30' : 'border-slate-200'
+      className={`flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all ${
+        isSelected ? 'border-sky-500 ring-2 ring-sky-500/25' : 'border-slate-200 hover:border-slate-300'
       }`}
     >
-      <div
-        className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${
-          isSelected ? 'bg-sky-50' : 'bg-slate-50'
-        }`}
-      >
-        <div className="flex items-center gap-3">
+      <div className="relative overflow-hidden bg-gradient-to-br from-sky-700 via-sky-800 to-teal-800 p-5 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-6 -top-10 h-32 w-32 rounded-full bg-sky-400/25 blur-2xl"
+        />
+        <div className="relative flex items-start justify-between gap-3">
           <span
-            className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
-              plan.rank === 1 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
+            className={`badge ${
+              plan.rank === 1 ? 'bg-emerald-400 text-emerald-950' : 'bg-white/15 text-white'
             }`}
           >
-            {plan.rank === 1 ? 'Best fit' : `#${plan.rank}`}
+            {plan.rank === 1 ? '★ Best fit' : `#${plan.rank}`}
           </span>
-          <span className="text-sm font-semibold text-slate-900">{plan.hotel.name}</span>
-          <span className="text-sm text-amber-600">{plan.hotel.rating.toFixed(1)} ★</span>
+          <span className="badge bg-white/15 text-white">Score {plan.score.toFixed(1)}/100</span>
         </div>
-        <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">
-          Score {plan.score.toFixed(1)}/100
-        </span>
+        <div className="relative mt-4 flex items-end justify-between gap-3">
+          <div>
+            <h3 className="font-display text-lg font-bold leading-tight">{plan.hotel.name}</h3>
+            <p className="mt-1 text-xs font-medium text-sky-200">
+              {plan.hotel.rating.toFixed(1)} ★ hotel rating
+            </p>
+          </div>
+          <p className="text-right">
+            <span className="font-display text-xl font-bold">{formatINR(plan.perPerson)}</span>
+            <span className="block text-[11px] font-medium text-sky-200">per person</span>
+          </p>
+        </div>
       </div>
 
-      <div className="flex flex-col gap-4 px-5 pb-5">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="flex flex-col gap-1 rounded-lg bg-slate-50 p-3">
-            <span className="text-xs uppercase tracking-wide text-slate-500">Stay</span>
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <div className="grid grid-cols-3 gap-2">
+          <div className="flex flex-col gap-0.5 rounded-xl bg-slate-50 p-2.5">
+            <span className="text-[11px] uppercase tracking-wide text-slate-500">Stay</span>
             <span className="text-sm font-semibold text-slate-900">
-              {plan.rooms} room(s) × {plan.nights} night(s)
+              {plan.rooms} rm × {plan.nights} nt
             </span>
-            <span className="text-xs text-slate-500">
-              {formatINR(plan.hotel.pricePerNight)} / night
+            <span className="text-[11px] text-slate-500">{formatINR(plan.hotel.pricePerNight)}/night</span>
+          </div>
+          <div className="flex flex-col gap-0.5 rounded-xl bg-slate-50 p-2.5">
+            <span className="text-[11px] uppercase tracking-wide text-slate-500">Food</span>
+            <span className="truncate text-sm font-semibold text-slate-900">{plan.foodPlan.name}</span>
+            <span className="text-[11px] text-slate-500">
+              {formatINR(plan.foodPlan.perPersonPerDay)}/day
             </span>
           </div>
-          <div className="flex flex-col gap-1 rounded-lg bg-slate-50 p-3">
-            <span className="text-xs uppercase tracking-wide text-slate-500">Food</span>
-            <span className="text-sm font-semibold text-slate-900">{plan.foodPlan.name}</span>
-            <span className="text-xs text-slate-500">
-              {formatINR(plan.foodPlan.perPersonPerDay)} / person / day
+          <div className="flex flex-col gap-0.5 rounded-xl bg-slate-50 p-2.5">
+            <span className="text-[11px] uppercase tracking-wide text-slate-500">Attractions</span>
+            <span className="text-sm font-semibold text-slate-900">{plan.attractions.length} picked</span>
+            <span className="text-[11px] text-slate-500">
+              {formatINR(plan.breakdown.attractions)} entry
             </span>
-          </div>
-          <div className="flex flex-col gap-1 rounded-lg bg-slate-50 p-3">
-            <span className="text-xs uppercase tracking-wide text-slate-500">Attractions</span>
-            {plan.attractions.length > 0 ? (
-              <ul className="flex flex-wrap gap-1">
-                {plan.attractions.map((attraction) => (
-                  <li
-                    key={attraction._id}
-                    className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700"
-                  >
-                    {attraction.name}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <span className="text-sm text-slate-500">None</span>
-            )}
           </div>
         </div>
+
+        {plan.attractions.length > 0 ? (
+          <ul className="flex flex-wrap gap-1">
+            {plan.attractions.slice(0, 4).map((attraction) => (
+              <li key={attraction._id} className="chip">
+                {attraction.name}
+              </li>
+            ))}
+            {plan.attractions.length > 4 ? (
+              <li className="chip">+{plan.attractions.length - 4} more</li>
+            ) : null}
+          </ul>
+        ) : null}
 
         <dl className="divide-y divide-slate-100 border-y border-slate-100">
           {BREAKDOWN_ROWS.map((row) => (
@@ -98,33 +107,28 @@ export function OptimizerRecommendationCard({
           </div>
         </dl>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm">
-            <span className="font-semibold text-slate-900">{formatINR(plan.perPerson)}</span>
-            <span className="text-slate-500"> per person</span>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm">
             {plan.remainingBudget >= 0 ? (
-              <>
-                <span className="text-slate-400"> · </span>
-                <span className="font-medium text-emerald-600">
-                  {formatINR(plan.remainingBudget)} left in budget
-                </span>
-              </>
-            ) : null}
-          </div>
+              <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700">
+                {formatINR(plan.remainingBudget)} left in budget
+              </span>
+            ) : (
+              <span className="rounded-full bg-rose-50 px-2.5 py-1 font-semibold text-rose-700">
+                Over budget
+              </span>
+            )}
+          </p>
           <button
             type="button"
             onClick={() => onSelect(plan)}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
-              isSelected
-                ? 'bg-sky-600 text-white hover:bg-sky-700'
-                : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-            }`}
+            className={isSelected ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
           >
             {isSelected ? 'Selected plan' : 'Choose this plan'}
           </button>
         </div>
 
-        <blockquote className="rounded-lg border-l-4 border-sky-200 bg-sky-50 px-4 py-3 text-sm text-slate-700">
+        <blockquote className="rounded-xl border-l-4 border-sky-200 bg-sky-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
           {plan.explanation}
         </blockquote>
       </div>

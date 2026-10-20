@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { ChangeEvent } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ItineraryDay } from '../components/itinerary/ItineraryDay'
 import { ItineraryGeneratorForm } from '../components/itinerary/ItineraryGeneratorForm'
 import type { ItineraryGeneratorPreferences } from '../components/itinerary/ItineraryGeneratorForm'
@@ -120,18 +120,19 @@ export function ItineraryPage() {
   }
 
   return (
-    <section className="flex flex-col gap-6 py-6">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">AI-powered itinerary</h1>
-        <p className="mt-1 text-slate-600">
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-col items-start gap-2">
+        <span className="eyebrow text-sky-600">AI itinerary planner</span>
+        <h1 className="page-title">Planned day by day</h1>
+        <p className="page-subtitle">
           Pick a saved trip and generate a personalized day-by-day plan. The AI arranges only what
           your trip already contains — every price, attraction and hotel stays verified.
         </p>
       </div>
 
       {/* Trip selector */}
-      <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+      <div className="card gap-3 p-6">
+        <label className="label" htmlFor="itinerary-trip">
           Trip to plan
         </label>
         {trips.phase === 'loading' ? (
@@ -142,9 +143,10 @@ export function ItineraryPage() {
         ) : null}
         {trips.phase === 'ready' ? (
           <select
+            id="itinerary-trip"
             value={effectiveTripId}
             onChange={handleTripChange}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            className="select"
           >
             <option value="">Select a trip...</option>
             {(trips.data ?? []).map((trip) => (
@@ -155,7 +157,7 @@ export function ItineraryPage() {
           </select>
         ) : null}
         {trips.phase === 'ready' && (trips.data ?? []).length === 0 ? (
-          <p className="mt-1 text-sm text-rose-600">
+          <p className="text-sm text-rose-600">
             No saved trips yet — build one in the Smart trip optimizer first.
           </p>
         ) : null}
@@ -176,9 +178,9 @@ export function ItineraryPage() {
           {selectedTrip ? (
             <>
               {!displayItinerary ? (
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h2 className="text-base font-semibold text-slate-900">Selected trip</h2>
-                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
+                <div className="card gap-4 p-6">
+                  <h2 className="font-display text-base font-bold text-slate-900">Selected trip</h2>
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
                     <div>
                       <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                         Travelers
@@ -195,9 +197,7 @@ export function ItineraryPage() {
                       <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                         Budget
                       </dt>
-                      <dd className="font-medium text-slate-900">
-                        {formatINR(selectedTrip.budget)}
-                      </dd>
+                      <dd className="font-medium text-slate-900">{formatINR(selectedTrip.budget)}</dd>
                     </div>
                     <div className="col-span-2 sm:col-span-3">
                       <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -212,16 +212,18 @@ export function ItineraryPage() {
               ) : null}
 
               {travelDistance.phase === 'loading' ? (
-                <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div className="card gap-2 p-5">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
                     Distance from {selectedTrip.startingLocation}
                   </p>
-                  <p className="mt-2 text-sm text-slate-500">Measuring travel distance...</p>
+                  <p className="text-sm text-slate-500">Measuring travel distance...</p>
                 </div>
               ) : null}
               {travelDistance.phase === 'error' ? (
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                  <p className="text-sm text-slate-600">Travel distance is unavailable right now.</p>
+                <div className="card flex items-center justify-between gap-4 p-4">
+                  <p className="text-sm text-slate-600">
+                    Travel distance is unavailable right now.
+                  </p>
                   <button
                     type="button"
                     onClick={travelDistance.reload}
@@ -241,16 +243,14 @@ export function ItineraryPage() {
                 onSubmit={handleGenerate}
               />
 
-              {generateError ? (
-                <ErrorState message={generateError} onRetry={retryGenerate} />
-              ) : null}
+              {generateError ? <ErrorState message={generateError} onRetry={retryGenerate} /> : null}
 
               {generating ? (
                 <LoadingState label="Asking the AI planner to build your itinerary..." />
               ) : null}
 
               {saveNote ? (
-                <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+                <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/10">
                   {saveNote}
                 </p>
               ) : null}
@@ -274,6 +274,14 @@ export function ItineraryPage() {
                     ))}
                   </div>
                   <ItineraryTips itinerary={displayItinerary} />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link to={`/my-trips?trip=${selectedTrip._id}`} className="btn btn-primary">
+                      View this trip in My Trips
+                    </Link>
+                    <span className="text-xs text-slate-500">
+                      This itinerary was saved to your trip automatically.
+                    </span>
+                  </div>
                 </>
               ) : null}
 

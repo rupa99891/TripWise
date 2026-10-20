@@ -28,15 +28,17 @@ export function AttractionSelector({
   return (
     <div className="flex flex-col gap-4">
       {selected.length > 0 ? (
-        <p className="text-sm text-slate-600">
-          <span className="font-semibold text-slate-900">
-            {selected.length} attraction{selected.length === 1 ? '' : 's'} selected
-          </span>
-          <span className="text-slate-400"> · </span>
-          {formatINR(feeTotal)} per person
-          <span className="text-slate-400"> · </span>
-          {formatINR(feeTotal * travelers)} total
-        </p>
+        <div className="card flex flex-wrap items-center justify-between gap-2 border-sky-200 bg-sky-50/60 p-3">
+          <p className="text-sm text-slate-700">
+            <span className="font-semibold text-slate-900">
+              {selected.length} attraction{selected.length === 1 ? '' : 's'} selected
+            </span>
+            <span className="text-slate-400"> · </span>
+            {formatINR(feeTotal)} per person
+            <span className="text-slate-400"> · </span>
+            {formatINR(feeTotal * travelers)} total
+          </p>
+        </div>
       ) : (
         <p className="text-sm text-slate-500">No attractions selected yet.</p>
       )}
@@ -47,10 +49,10 @@ export function AttractionSelector({
           return (
             <Fragment key={attraction._id}>
               <label
-                className={`flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition-colors ${
+                className={`flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all ${
                   checked
-                    ? 'border-sky-500 ring-2 ring-sky-500/30'
-                    : 'cursor-pointer border-slate-200 hover:border-slate-300'
+                    ? 'border-sky-500 ring-2 ring-sky-500/25 shadow-md shadow-sky-900/5'
+                    : 'cursor-pointer border-slate-200 hover:border-slate-300 hover:shadow-md hover:shadow-slate-900/5'
                 }`}
               >
                 <div className="relative">
@@ -59,24 +61,24 @@ export function AttractionSelector({
                     alt={attraction.name}
                     className="h-32 w-full object-cover"
                   />
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => onToggle(attraction._id)}
-                    className="absolute right-3 top-3 h-5 w-5 rounded border-slate-300 bg-white text-sky-600 focus:ring-sky-500"
-                  />
+                  <span className="absolute right-3 top-3">
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => onToggle(attraction._id)}
+                      className="h-5 w-5 rounded border-slate-300 bg-white text-sky-600 shadow-sm focus:ring-sky-500"
+                    />
+                  </span>
                 </div>
                 <div className="flex flex-1 flex-col gap-1.5 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="text-sm font-semibold text-slate-900">{attraction.name}</h3>
                     {attraction.category ? (
-                      <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
-                        {attraction.category}
-                      </span>
+                      <span className="badge badge-amber shrink-0">{attraction.category}</span>
                     ) : null}
                   </div>
                   <p className="line-clamp-2 text-xs text-slate-600">{attraction.description}</p>
-                  <p className="mt-auto pt-1 text-sm font-semibold text-slate-900">
+                  <p className="mt-auto pt-1 text-sm font-bold text-slate-900">
                     {attraction.entryFee === 0
                       ? 'Free entry'
                       : `${formatINR(attraction.entryFee)} / person`}

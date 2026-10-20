@@ -11,31 +11,40 @@ export function DestinationCard({ destination }: DestinationCardProps) {
   return (
     <Link
       to={`/destination/${destination._id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+      className="group card card-interactive overflow-hidden"
     >
-      <ImageWithFallback
-        src={destination.image}
-        alt={destination.name}
-        className="h-44 w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold text-slate-900 group-hover:text-sky-700">
+      <div className="relative h-48 overflow-hidden">
+        <ImageWithFallback
+          src={destination.image}
+          alt={destination.name}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-transparent"
+        />
+        <span className="badge badge-sky absolute left-3 top-3 bg-white/90 backdrop-blur">
+          {destination.category}
+        </span>
+        <div className="absolute bottom-3 left-4 right-4">
+          <h3 className="font-display text-lg font-bold leading-tight text-white drop-shadow-sm">
             {destination.name}
           </h3>
-          <span className="shrink-0 rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-700">
-            {destination.category}
-          </span>
+          <p className="text-xs font-medium text-slate-200">
+            {destination.city}, {destination.country}
+          </p>
         </div>
-        <p className="text-sm text-slate-500">
-          {destination.city}, {destination.country}
+      </div>
+
+      <div className="flex flex-1 flex-col gap-2.5 p-5">
+        <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">
+          {destination.description}
         </p>
-        <p className="line-clamp-2 text-sm text-slate-600">{destination.description}</p>
-        <span className="mt-auto inline-flex items-center pt-2 text-sm font-semibold text-sky-600 group-hover:text-sky-700">
-          View Details
+        <span className="link-arrow mt-auto pt-1.5">
+          View details
           <svg
             aria-hidden="true"
-            className="ml-1 h-4 w-4"
+            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"

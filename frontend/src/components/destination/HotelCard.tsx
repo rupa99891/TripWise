@@ -1,4 +1,5 @@
 import type { Hotel } from '../../types/api'
+import { formatINR } from '../../utils/format'
 import { ImageWithFallback } from '../ui/ImageWithFallback'
 
 interface HotelCardProps {
@@ -8,25 +9,33 @@ interface HotelCardProps {
 /** Hotel card shown in the "Where to Stay" section. */
 export function HotelCard({ hotel }: HotelCardProps) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <ImageWithFallback src={hotel.image} alt={hotel.name} className="h-40 w-full object-cover" />
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="text-base font-semibold text-slate-900">{hotel.name}</h3>
-        <p className="line-clamp-2 text-sm text-slate-600">{hotel.description}</p>
-        <p className="text-sm text-slate-500">{hotel.roomsAvailable} rooms available</p>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <p className="text-sm font-semibold text-slate-900">
-            ₹{hotel.pricePerNight}
-            <span className="text-xs font-normal text-slate-500"> / night</span>
+    <article className="card card-interactive gap-3 overflow-hidden">
+      <div className="relative h-44 overflow-hidden">
+        <ImageWithFallback src={hotel.image} alt={hotel.name} className="h-full w-full object-cover" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"
+        />
+        <span className="badge badge-amber absolute right-2.5 top-2.5 bg-white/90 backdrop-blur">
+          ★ {hotel.rating.toFixed(1)}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2.5 px-5 pb-5">
+        <h3 className="font-display text-lg font-bold text-slate-900">{hotel.name}</h3>
+        <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{hotel.description}</p>
+        <p className="text-xs font-medium text-slate-500">
+          {hotel.roomsAvailable} rooms available
+        </p>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="text-lg font-bold text-slate-900">
+            {formatINR(hotel.pricePerNight)}
+            <span className="ml-1 text-xs font-normal text-slate-500">/ night</span>
           </p>
-          <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">
-            ★ {hotel.rating.toFixed(1)}
-          </span>
         </div>
         {hotel.amenities.length > 0 ? (
-          <div className="flex flex-wrap gap-1 pt-1">
+          <div className="flex flex-wrap gap-1.5">
             {hotel.amenities.slice(0, 6).map((amenity) => (
-              <span key={amenity} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+              <span key={amenity} className="chip">
                 {amenity}
               </span>
             ))}

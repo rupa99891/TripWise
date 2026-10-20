@@ -6,3 +6,9 @@ export function formatINR(amount: number): string {
     maximumFractionDigits: 0,
   }).format(amount)
 }
+
+/** Formats kilometres, e.g. 1250 → "1,250 km". */
+export function formatDistanceKm(kilometers: number): string {
+  const rounded = Math.round(kilometers)
+  return `${new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(rounded)} km`
+}

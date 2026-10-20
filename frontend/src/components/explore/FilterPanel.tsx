@@ -16,13 +16,10 @@ export function FilterPanel({
   onClear,
   hasActiveFilters,
 }: FilterPanelProps) {
-  const inputClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-sky-500 focus:ring-2 focus:ring-sky-100 sm:w-48'
-
   return (
     <div className="flex flex-wrap items-end gap-3">
-      <div className="flex flex-col gap-1">
-        <label htmlFor="city-filter" className="text-xs font-medium text-slate-500">
+      <div className="flex min-w-40 flex-col gap-1.5">
+        <label htmlFor="city-filter" className="label">
           City
         </label>
         <input
@@ -31,11 +28,11 @@ export function FilterPanel({
           value={city}
           onChange={(event) => onCityChange(event.target.value)}
           placeholder="Any city"
-          className={inputClass}
+          className="input"
         />
       </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="country-filter" className="text-xs font-medium text-slate-500">
+      <div className="flex min-w-40 flex-col gap-1.5">
+        <label htmlFor="country-filter" className="label">
           Country
         </label>
         <input
@@ -44,16 +41,12 @@ export function FilterPanel({
           value={country}
           onChange={(event) => onCountryChange(event.target.value)}
           placeholder="e.g. India"
-          className={inputClass}
+          className="input"
         />
       </div>
       {hasActiveFilters ? (
-        <button
-          type="button"
-          onClick={onClear}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100"
-        >
-          Clear Filters
+        <button type="button" onClick={onClear} className="btn btn-secondary">
+          Clear filters
         </button>
       ) : null}
     </div>

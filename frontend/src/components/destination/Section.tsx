@@ -10,9 +10,9 @@ interface SectionProps {
 export function Section({ title, subtitle, children }: SectionProps) {
   return (
     <section className="flex flex-col gap-4">
-      <div>
-        <h2 className="text-2xl font-bold text-slate-900">{title}</h2>
-        {subtitle ? <p className="mt-1 text-sm text-slate-500">{subtitle}</p> : null}
+      <div className="flex flex-col gap-1">
+        <h2 className="section-heading">{title}</h2>
+        {subtitle ? <p className="text-sm text-slate-500">{subtitle}</p> : null}
       </div>
       {children}
     </section>

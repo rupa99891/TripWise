@@ -1,85 +1,94 @@
 import type { WeatherReport } from '../../types/api'
 
 interface WeatherCardProps {
-  report: WeatherReport
+  report?: WeatherReport | null
+  isLoading?: boolean
 }
 
-/** Compact current-weather + short-forecast card for the destination detail page. */
-export function WeatherCard({ report }: WeatherCardProps) {
-  const { location, current, forecast } = report
+function weatherLabel(condition: string | undefined): string {
+  if (!condition) return 'N/A'
+  const cleaned = condition
+    .replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`)
+    .replace(/^ /, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
+}
+
+/** Live weather snapshot for a destination. */
+export function WeatherCard({ report, isLoading = false }: WeatherCardProps) {
+  const current = report?.current
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Current weather in {location.name}
-          </p>
-          {current ? (
-            <p className="mt-1 text-3xl font-bold text-slate-900">
-              {current.temperature.toFixed(1)}°C
-            </p>
-          ) : (
-            <p className="mt-1 text-sm text-slate-500">Not available</p>
-          )}
-        </div>
-        {current ? (
-          <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-700">
-            {current.condition}
-          </span>
+    <div className="card gap-3 p-5">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+          Current weather
+        </h3>
+        {!isLoading && current ? (
+          <span className="chip">{weatherLabel(current.condition)}</span>
         ) : null}
       </div>
 
-      {current ? (
-        <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div>
-            <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              Precipitation
-            </dt>
-            <dd className="font-semibold text-slate-900">
-              {current.precipitation != null ? `${current.precipitation} mm` : '—'}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Wind</dt>
-            <dd className="font-semibold text-slate-900">
-              {current.windSpeed != null ? `${current.windSpeed} km/h` : '—'}
-            </dd>
-          </div>
-        </dl>
-      ) : null}
-
-      {forecast.length > 0 ? (
-        <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Next {forecast.length} day(s)
-          </p>
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {forecast.map((day) => (
-              <div key={day.date} className="rounded-lg bg-slate-50 p-3">
-                <p className="text-xs font-semibold text-slate-700">
-                  {new Date(`${day.date}T00:00:00`).toLocaleDateString(undefined, {
-                    weekday: 'short',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-slate-900">
-                  {Math.round(day.temperatureMax)}° / {Math.round(day.temperatureMin)}°
-                </p>
-                <p className="text-xs text-slate-600">{day.condition}</p>
-              </div>
-            ))}
-          </div>
+      {isLoading ? (
+        <div className="flex items-center gap-2.5 py-2 text-sm text-slate-500">
+          <span
+            aria-hidden="true"
+            className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-sky-600"
+          />
+          Loading weather...
         </div>
-      ) : null}
+      ) : !current ? (
+        <p className="text-sm text-slate-500">
+          Current weather is unavailable for this destination.
+          {report ? ' A forecast is still available for planning.' : ''}
+        </p>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="text-3xl">
+              {weatherEmoji(current.condition)}
+            </span>
+            <p className="font-display text-4xl font-bold text-slate-900">
+              {Math.round(current.temperature)}°C
+            </p>
+          </div>
+          <dl className="grid grid-cols-3 gap-x-6 gap-y-1 text-sm">
+            <div>
+              <dt className="text-slate-500">Wind</dt>
+              <dd className="font-semibold text-slate-800">
+                {current.windSpeed !== null ? `${current.windSpeed} km/h` : '—'}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">Rain</dt>
+              <dd className="font-semibold text-slate-800">
+                {current.precipitation !== null ? `${current.precipitation} mm` : '—'}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">Forecast</dt>
+              <dd className="font-semibold text-slate-800">{report?.forecast.length ?? 0} days</dd>
+            </div>
+          </dl>
+        </div>
+      )}
 
-      <p className="mt-4 text-xs text-slate-400">
-        {location.latitude.toFixed(2)}, {location.longitude.toFixed(2)} ·{' '}
-        {location.timezone ?? 'timezone unknown'} · via {report.provider}
-        {report.cached ? ' · cached' : ''} · updated{' '}
-        {new Date(report.fetchedAt).toLocaleString()}
-      </p>
+      {!isLoading && report && !current ? (
+        <p className="text-xs text-slate-400">
+          Live conditions via {report.provider}
+        </p>
+      ) : null}
     </div>
   )
+}
+
+function weatherEmoji(condition: string | undefined): string {
+  const key = (condition ?? '').toLowerCase()
+  if (key.includes('rain')) return '🌧️'
+  if (key.includes('snow')) return '❄️'
+  if (key.includes('thunder') || key.includes('storm')) return '⛈️'
+  if (key.includes('cloud')) return '☁️'
+  if (key.includes('mist') || key.includes('fog') || key.includes('haze')) return '🌫️'
+  return '☀️'
 }

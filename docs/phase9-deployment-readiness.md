@@ -52,7 +52,14 @@ if you want the platform to pin semantics; not a blocker.
 - Exact production variable: **`MONGODB_URI`** =
   `mongodb+srv://<dbUser>:<dbPassword>@<cluster>.mongodb.net/tripwise?retryWrites=true&w=majority`
   (create the DB user + cluster in Atlas, then paste the full string into the host env).
-- Seed: `npm run seed` against the Atlas `MONGODB_URI` to populate demo data.
+- 🚫 **`npm run seed` must NEVER be run against an existing production Atlas database.**
+  `backend/src/seed.ts` starts with `deleteMany({})` on **trips, attractions, restaurants,
+  hotels and destinations**, so it would permanently destroy every user trip, saved
+  itinerary and optimizer result. Seeding is only for a brand-new, empty local/dev database.
+- **Existing production data → image-only migration instead.**
+  `node dist/scripts/migrate-images.js` is idempotent and `$set`s **only** the `image`
+  field on destinations, hotels, restaurants and attractions: no deletes, no inserts,
+  and trips/itineraries are never touched. Do not seed; migrate images only.
 - No model/business-logic changes required.
 
 ## 5. CORS status — READY (already env-driven, fail-closed)
@@ -110,11 +117,16 @@ if you want the platform to pin semantics; not a blocker.
 ```
 [ Vercel (free) frontend ]  →  [ Render (free) backend ]  →  [ MongoDB Atlas M0 (free) ]
    React/Vite SPA               Node/Express API (dist/)      tripwise database
-   build: npm run build         build: npm install+run build  seed: npm run seed
+   build: npm run build         build: npm install+run build  seed: NEVER (see §4)
    env: VITE_API_BASE_URL       start: npm start
                                 env: NODE_ENV, PORT, CORS_ORIGIN,
                                      MONGODB_URI, GEMINI_API_KEY, (+ optionals)
 ```
+
+> 🚫 **`npm run seed` against production Atlas is destructive** — it deletes all trips,
+> attractions, restaurants, hotels and destinations before re-inserting, wiping user data.
+> Existing production content is updated only with the image-only migration
+> (`node dist/scripts/migrate-images.js`), which changes `image` fields and nothing else.
 
 - **MongoDB Atlas** — M0 shared cluster is free; create one DB user; connection string
   becomes `MONGODB_URI`.

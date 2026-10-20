@@ -15,11 +15,11 @@ export function ImageWithFallback({ src, alt, className }: ImageWithFallbackProp
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center bg-slate-100 ${className ?? ''}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 ${className ?? ''}`}
       >
         <svg
           aria-hidden="true"
-          className="h-10 w-10 text-slate-400"
+          className="h-8 w-8 text-slate-400"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

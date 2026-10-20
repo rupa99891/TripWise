@@ -19,6 +19,8 @@ interface TripSelectionSummaryProps {
   selectedHotelName: string | null
   foodPlanName: string
   foodPlanRate: number | null
+  finalized?: boolean
+  estimateLabel?: string
 }
 
 function SummaryRow({ label, value, sub }: SummaryRow) {
@@ -48,6 +50,8 @@ export function TripSelectionSummary({
   selectedHotelName,
   foodPlanName,
   foodPlanRate,
+  finalized = false,
+  estimateLabel,
 }: TripSelectionSummaryProps) {
   const rooms = requiredRooms(input.travelers)
   const nights = tripNights(input.days)
@@ -97,8 +101,17 @@ export function TripSelectionSummary({
   ]
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 className="text-sm font-semibold text-slate-900">Trip selection summary</h3>
+    <div className="card gap-4 p-6">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-display text-base font-bold text-slate-900">
+          Trip selection summary
+        </h3>
+        {finalized ? (
+          <span className="badge badge-emerald">✓ Final estimate</span>
+        ) : (
+          <span className="badge badge-amber">{estimateLabel ?? 'Estimate'}</span>
+        )}
+      </div>
 
       <dl className="flex flex-col gap-2">
         {rows.map((row) => (

@@ -22,9 +22,7 @@ export function NumberField({
 }: NumberFieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
-        {label}
-      </label>
+      <label className="label">{label}</label>
       <div className="relative">
         <input
           type="number"
@@ -34,10 +32,10 @@ export function NumberField({
           step={step}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+          className="input pr-12"
         />
         {suffix ? (
-          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-slate-400">
+          <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm font-medium text-slate-400">
             {suffix}
           </span>
         ) : null}

@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { ChangeEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AttractionSelector } from '../components/budget/AttractionSelector'
 import { FoodPlanSelector } from '../components/budget/FoodPlanSelector'
 import { NumberField } from '../components/budget/NumberField'
@@ -22,6 +22,7 @@ import type {
   OptimizerResponse,
 } from '../types/api'
 import { errorMessage } from '../utils/error'
+import { buildPlanToBudgetParams } from '../utils/flowParams'
 import { formatINR } from '../utils/format'
 import { requiredRooms } from '../utils/tripMath'
 
@@ -60,9 +61,11 @@ function planKey(plan: OptimizerPlan): string {
  */
 export function PlanPage() {
   // --- Trip requirements ----------------------------------------------------
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [maxReached, setMaxReached] = useState(1)
-  const [destinationId, setDestinationId] = useState('')
+  const [destinationId, setDestinationId] = useState(() => searchParams.get('destination') ?? '')
   const [startingLocation, setStartingLocation] = useState('')
   const [travelersInput, setTravelersInput] = useState('2')
   const [daysInput, setDaysInput] = useState('3')
@@ -218,11 +221,22 @@ export function PlanPage() {
 
   const recommendations = result?.recommendations ?? []
 
+  function continueToBudget() {
+    if (!result || !selectedPlan) return
+    const params = buildPlanToBudgetParams({
+      response: result,
+      plan: selectedPlan,
+      startingLocation,
+    })
+    navigate(`/budget?${params.toString()}`)
+  }
+
   return (
-    <section className="flex flex-col gap-6 py-6">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">Smart trip optimizer</h1>
-        <p className="mt-1 text-slate-600">
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-col items-start gap-2">
+        <span className="eyebrow text-sky-600">Smart trip optimizer</span>
+        <h1 className="page-title">Plan your trip</h1>
+        <p className="page-subtitle">
           Enter your requirements and let the optimizer rank hotel, food and attraction
           combinations that fit your budget — no hidden heuristics, just transparent rules.
         </p>
@@ -232,15 +246,16 @@ export function PlanPage() {
 
       {/* Step 1 — Requirements */}
       {step === 1 ? (
-        <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="card flex flex-col gap-5 p-6">
+          <div className="flex flex-col gap-1.5">
+            <label className="label" htmlFor="plan-destination">
               Destination
             </label>
             <select
+              id="plan-destination"
               value={destinationId}
               onChange={handleDestinationChange}
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="select"
             >
               <option value="">Select a destination...</option>
               {destinations.phase === 'loading' ? <option disabled>Loading...</option> : null}
@@ -251,20 +266,21 @@ export function PlanPage() {
               ))}
             </select>
             {destinations.phase === 'error' ? (
-              <p className="mt-2 text-xs text-rose-600">Unable to load destinations.</p>
+              <p className="text-xs text-rose-600">Unable to load destinations.</p>
             ) : null}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <label className="label" htmlFor="plan-start">
               Starting location <span className="font-normal normal-case text-slate-400">(optional)</span>
             </label>
             <input
+              id="plan-start"
               type="text"
               value={startingLocation}
               onChange={(event) => setStartingLocation(event.target.value)}
               placeholder="e.g. Mumbai"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="input"
             />
           </div>
 
@@ -295,24 +311,26 @@ export function PlanPage() {
             />
           </div>
 
-          <NumberField
-            label="Estimated transport"
-            value={transportInput}
-            onChange={setTransportInput}
-            min={0}
-            step="100"
-            suffix="₹"
-            hint={
-              config.data
-                ? `Blank uses the default of ${formatINR(config.data.defaultTransportBudget)}.`
-                : 'Blank uses the backend default.'
-            }
-          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <NumberField
+              label="Estimated transport"
+              value={transportInput}
+              onChange={setTransportInput}
+              min={0}
+              step="100"
+              suffix="₹"
+              hint={
+                config.data
+                  ? `Blank uses the default of ${formatINR(config.data.defaultTransportBudget)}.`
+                  : 'Blank uses the backend default.'
+              }
+            />
+          </div>
 
-          <div className="border-t border-slate-100 pt-4">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">Food plan</h2>
-              <p className="mt-1 text-sm text-slate-500">
+          <div className="border-t border-slate-100 pt-5">
+            <div className="flex flex-col gap-1">
+              <h2 className="font-display text-base font-bold text-slate-900">Food plan</h2>
+              <p className="text-sm text-slate-500">
                 Choose a fixed plan or let the optimizer weigh all of them.
               </p>
             </div>
@@ -332,18 +350,18 @@ export function PlanPage() {
       {/* Step 2 — Optional pinned attractions */}
       {step === 2 ? (
         <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">Pin attractions (optional)</h2>
-              <p className="mt-1 text-sm text-slate-500">
+          <div className="card flex flex-wrap items-center justify-between gap-3 p-6">
+            <div className="flex flex-col gap-1">
+              <h2 className="font-display text-base font-bold text-slate-900">
+                Pin attractions <span className="font-normal text-slate-400">(optional)</span>
+              </h2>
+              <p className="text-sm text-slate-500">
                 Pin the must-see spots and the optimizer will build plans around them. Leave empty
                 to let it pick a balanced set.
               </p>
             </div>
             {selectedAttractions.length > 0 ? (
-              <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-700">
-                {selectedAttractions.length} pinned
-              </span>
+              <span className="badge badge-sky">{selectedAttractions.length} pinned</span>
             ) : null}
           </div>
 
@@ -383,9 +401,9 @@ export function PlanPage() {
       {/* Step 3 — Optimizer results */}
       {step === 3 ? (
         <div className="flex flex-col gap-5">
-          <div>
-            <h2 className="text-base font-semibold text-slate-900">Optimized plans</h2>
-            <p className="mt-1 text-sm text-slate-500">
+          <div className="flex flex-col gap-1">
+            <h2 className="section-heading">Optimized plans</h2>
+            <p className="text-sm text-slate-500">
               The backend evaluates every eligible hotel × food-plan × attraction combination and
               returns the top {3} fits. Scores combine budget fit, hotel rating and attraction
               coverage.
@@ -407,7 +425,7 @@ export function PlanPage() {
                   type="button"
                   onClick={handleOptimize}
                   disabled={!canOptimize}
-                  className="rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn btn-primary"
                 >
                   Run the optimizer
                 </button>
@@ -418,7 +436,7 @@ export function PlanPage() {
           {!optimizing && result ? (
             <>
               {result.summary.feasible ? (
-                <div className="flex flex-col gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4">
+                <div className="card gap-1 border-emerald-200 bg-emerald-50 p-5">
                   <p className="text-sm font-semibold text-emerald-800">
                     {recommendations.length} plan
                     {recommendations.length === 1 ? '' : 's'} fit within your budget.
@@ -432,7 +450,7 @@ export function PlanPage() {
                   </p>
                 </div>
               ) : (
-                <div className="flex flex-col gap-1 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
+                <div className="card gap-1 border-amber-200 bg-amber-50 p-5">
                   <p className="text-sm font-semibold text-amber-800">No plan fits your budget yet.</p>
                   <p className="text-sm text-amber-700">
                     {result.summary.message ?? 'Try increasing your budget or relaxing selections.'}
@@ -454,7 +472,7 @@ export function PlanPage() {
                   </div>
 
                   {recommendations.length > 1 ? (
-                    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+                    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
                       <table className="w-full min-w-[720px] text-left text-sm">
                         <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                           <tr>
@@ -511,47 +529,60 @@ export function PlanPage() {
                   ) : null}
 
                   {selectedPlan ? (
-                    <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                      <h3 className="text-base font-semibold text-slate-900">Finalize your plan</h3>
-                      <p className="text-sm text-slate-600">
-                        Saving{' '}
-                        <span className="font-semibold text-slate-900">{selectedPlan.hotel.name}</span>{' '}
-                        with {selectedPlan.foodPlan.name} food, {selectedPlan.rooms} room(s) and{' '}
-                        {selectedPlan.attractions.length} attraction(s) for {result.input.travelers}{' '}
-                        traveler(s) over {result.input.days} day(s).
-                      </p>
+                    <div className="card gap-4 p-6">
+                      <div className="flex flex-col gap-1">
+                        <h3 className="font-display text-base font-bold text-slate-900">
+                          Finalize your plan
+                        </h3>
+                        <p className="text-sm leading-relaxed text-slate-600">
+                          Saving{' '}
+                          <span className="font-semibold text-slate-900">
+                            {selectedPlan.hotel.name}
+                          </span>{' '}
+                          with {selectedPlan.foodPlan.name} food, {selectedPlan.rooms} room(s) and{' '}
+                          {selectedPlan.attractions.length} attraction(s) for {result.input.travelers}{' '}
+                          traveler(s) over {result.input.days} day(s).
+                        </p>
+                      </div>
                       {selectedPlan.nights === 0 ? (
-                        <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
+                        <p className="rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-700">
                           This is a one-day trip, so the plan stores no overnight stay.
                         </p>
                       ) : null}
                       {saveError ? (
-                        <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                        <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">
                           {saveError}
                         </p>
                       ) : null}
                       {saveState === 'saved' ? (
                         <div className="flex flex-wrap items-center gap-3">
-                          <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">
+                          <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
                             Trip saved! You can review it under My Trips.
                           </p>
-                          <Link
-                            to="/my-trips"
-                            className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-50"
-                          >
+                          <Link to="/my-trips" className="btn btn-secondary btn-sm">
                             View saved trips
                           </Link>
                         </div>
-                      ) : (
+                      ) : null}
+                      <div className="flex flex-wrap items-center gap-3">
                         <button
                           type="button"
-                          onClick={handleSave}
-                          disabled={saveState === 'saving'}
-                          className="w-fit rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
+                          onClick={continueToBudget}
+                          className="btn btn-primary"
                         >
-                          {saveState === 'saving' ? 'Saving...' : 'Save this plan as a trip'}
+                          Continue to Budget →
                         </button>
-                      )}
+                        {saveState !== 'saved' ? (
+                          <button
+                            type="button"
+                            onClick={handleSave}
+                            disabled={saveState === 'saving'}
+                            className="btn btn-secondary"
+                          >
+                            {saveState === 'saving' ? 'Saving...' : 'Save this plan as a trip'}
+                          </button>
+                        ) : null}
+                      </div>
                     </div>
                   ) : null}
 
@@ -559,7 +590,7 @@ export function PlanPage() {
                     type="button"
                     onClick={handleOptimize}
                     disabled={optimizing}
-                    className="w-fit rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn btn-secondary w-fit"
                   >
                     Run the optimizer again
                   </button>
@@ -583,7 +614,7 @@ export function PlanPage() {
           type="button"
           onClick={() => setStep((current) => Math.max(current - 1, 1))}
           disabled={step === 1}
-          className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn btn-secondary"
         >
           ← Back
         </button>
@@ -596,7 +627,7 @@ export function PlanPage() {
               type="button"
               onClick={nextStep}
               disabled={!destinationId}
-              className="rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn btn-primary"
             >
               Next step →
             </button>

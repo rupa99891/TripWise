@@ -28,7 +28,7 @@ export function SectionResults<T>({
   }
   if (!result.data || result.data.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-8 text-center text-sm text-slate-500">
+      <p className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-500 shadow-sm">
         {emptyLabel}
       </p>
     )

@@ -1,4 +1,5 @@
 import type { Restaurant } from '../../types/api'
+import { formatINR } from '../../utils/format'
 import { ImageWithFallback } from '../ui/ImageWithFallback'
 
 interface RestaurantCardProps {
@@ -8,36 +9,36 @@ interface RestaurantCardProps {
 /** Restaurant card shown in the "Where to Eat" section. */
 export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <ImageWithFallback
-        src={restaurant.image}
-        alt={restaurant.name}
-        className="h-40 w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold text-slate-900">{restaurant.name}</h3>
-          <span className="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">
-            ★ {restaurant.rating.toFixed(1)}
-          </span>
-        </div>
-        {restaurant.cuisine.length > 0 ? (
-          <div className="flex flex-wrap gap-1">
-            {restaurant.cuisine.map((item) => (
-              <span key={item} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
-                {item}
-              </span>
-            ))}
-          </div>
-        ) : null}
-        <p className="flex-1 text-sm text-slate-600">
-          Average cost ₹{restaurant.averageCostPerPerson} per person
+    <article className="card card-interactive gap-3 overflow-hidden">
+      <div className="relative h-44 overflow-hidden">
+        <ImageWithFallback
+          src={restaurant.image}
+          alt={restaurant.name}
+          className="h-full w-full object-cover"
+        />
+        <span className="badge badge-emerald absolute right-2.5 top-2.5 bg-white/90 backdrop-blur">
+          ★ {restaurant.rating.toFixed(1)}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2.5 px-5 pb-5">
+        <h3 className="font-display text-lg font-bold text-slate-900">{restaurant.name}</h3>
+        <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">
+          {restaurant.description}
         </p>
-        {restaurant.famousFor.length > 0 ? (
-          <p className="line-clamp-2 text-sm text-slate-500">
-            Famous for: {restaurant.famousFor.join(', ')}
+        <div className="flex flex-wrap gap-1.5">
+          {[...restaurant.famousFor, ...restaurant.cuisine].map((tag) => (
+            <span key={tag} className="chip">
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="mt-auto flex items-center justify-between pt-1">
+          <p className="text-sm font-semibold text-slate-700">
+            {formatINR(restaurant.averageCostPerPerson)}
+            <span className="ml-1 text-xs font-normal text-slate-500">/ person</span>
           </p>
-        ) : null}
+          <p className="text-xs text-slate-500">{restaurant.rating.toFixed(1)} rating</p>
+        </div>
       </div>
     </article>
   )

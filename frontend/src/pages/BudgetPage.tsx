@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { ChangeEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AttractionSelector } from '../components/budget/AttractionSelector'
 import { FoodPlanSelector } from '../components/budget/FoodPlanSelector'
 import { HotelComparison } from '../components/budget/HotelComparison'
@@ -19,9 +19,12 @@ import { fetchBudgetConfig } from '../services/api/budget'
 import { fetchDestinations } from '../services/api/destinations'
 import { fetchHotels } from '../services/api/hotels'
 import { fetchRestaurants } from '../services/api/restaurants'
+import { createTrip } from '../services/api/trips'
 import type { Attraction, BudgetCalculateInput, FoodPlan, FoodPlanLevel, Hotel } from '../types/api'
+import { errorMessage } from '../utils/error'
+import { parseBudgetParams } from '../utils/flowParams'
 import { formatINR } from '../utils/format'
-import { requiredRooms } from '../utils/tripMath'
+import { requiredRooms, tripNights } from '../utils/tripMath'
 
 const MAX_COMPARE_HOTELS = 3
 
@@ -65,18 +68,26 @@ function numberFrom(value: string): number | null {
  */
 export function BudgetPage() {
   // --- Trip selections ----------------------------------------------------
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
+  const [flowInitial] = useState(() => parseBudgetParams(searchParams))
   const [step, setStep] = useState(1)
   const [maxReached, setMaxReached] = useState(1)
-  const [destinationId, setDestinationId] = useState('')
-  const [travelersInput, setTravelersInput] = useState('2')
-  const [daysInput, setDaysInput] = useState('3')
-  const [budgetInput, setBudgetInput] = useState('30000')
-  const [hotelId, setHotelId] = useState('')
+  const [destinationId, setDestinationId] = useState(flowInitial.destination)
+  const [startingLocation, setStartingLocation] = useState(flowInitial.start)
+  const [travelersInput, setTravelersInput] = useState(String(flowInitial.travelers))
+  const [daysInput, setDaysInput] = useState(String(flowInitial.days))
+  const [budgetInput, setBudgetInput] = useState(String(flowInitial.budget))
+  const [hotelId, setHotelId] = useState(flowInitial.hotel)
   const [compareIds, setCompareIds] = useState<string[]>([])
-  const [foodPlan, setFoodPlan] = useState<FoodPlanLevel>('standard')
-  const [transportInput, setTransportInput] = useState('')
-  const [miscInput, setMiscInput] = useState('')
-  const [selectedAttractions, setSelectedAttractions] = useState<string[]>([])
+  const [foodPlan, setFoodPlan] = useState<FoodPlanLevel>(flowInitial.food)
+  const [transportInput, setTransportInput] = useState(
+    flowInitial.transport != null ? String(flowInitial.transport) : '',
+  )
+  const [miscInput, setMiscInput] = useState(flowInitial.misc != null ? String(flowInitial.misc) : '')
+  const [selectedAttractions, setSelectedAttractions] = useState(flowInitial.attractions)
+  const [confirming, setConfirming] = useState(false)
+  const [confirmError, setConfirmError] = useState<string | null>(null)
 
   // --- Data ---------------------------------------------------------------
   const loadConfig = useCallback(() => fetchBudgetConfig(), [])
@@ -213,33 +224,65 @@ export function BudgetPage() {
   }
 
   const canProceed = step !== 1 || destinationId !== ''
+  const selectionsFinalized = payload !== null && hotelId !== ''
+  const canConfirm = payload !== null && !confirming
+
+  async function handleConfirm() {
+    if (!payload || !destinationId || confirming) return
+    setConfirming(true)
+    setConfirmError(null)
+    try {
+      const trip = await createTrip({
+        startingLocation: startingLocation.trim() !== '' ? startingLocation.trim() : 'Not specified',
+        destination: destinationId,
+        travelers,
+        budget: payload.budget,
+        days,
+        preferences: [],
+        foodPlan,
+        numberOfRooms: requiredRooms(travelers),
+        numberOfNights: tripNights(days) > 0 ? tripNights(days) : undefined,
+        selectedHotel: hotelId || undefined,
+        selectedRestaurants: [],
+        selectedAttractions,
+      })
+      navigate(`/itinerary?trip=${trip._id}`)
+    } catch (reason: unknown) {
+      setConfirmError(errorMessage(reason))
+    } finally {
+      setConfirming(false)
+    }
+  }
 
   return (
-    <section className="flex flex-col gap-6 py-6">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">Plan your trip</h1>
-        <p className="mt-1 text-slate-600">
-          Compare stays, pick a food plan and attractions, and watch the budget update live.
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-col items-start gap-2">
+        <span className="eyebrow text-sky-600">Transparent budgeting</span>
+        <h1 className="page-title">Plan your trip</h1>
+        <p className="page-subtitle">
+          Compare stays, pick a food plan and attractions, and watch the budget update live —
+          every figure comes from the backend budget rules.
         </p>
       </div>
 
       <StepNav current={step} maxReached={maxReached} onNavigate={goToStep} />
 
       <div
-        className={`grid items-start gap-8 ${step < 5 ? 'lg:grid-cols-[1fr_340px]' : 'lg:grid-cols-1'}`}
+        className={`grid items-start gap-8 ${step < 5 ? 'lg:grid-cols-[1fr_360px]' : 'lg:grid-cols-1'}`}
       >
         <div className="flex flex-col gap-6">
           {/* Step 1 — Trip details */}
           {step === 1 ? (
-            <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="card flex flex-col gap-5 p-6">
+              <div className="flex flex-col gap-1.5">
+                <label className="label" htmlFor="budget-destination">
                   Destination
                 </label>
                 <select
+                  id="budget-destination"
                   value={destinationId}
                   onChange={handleDestinationChange}
-                  className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                  className="select"
                 >
                   <option value="">Select a destination...</option>
                   {destinations.phase === 'loading' ? <option disabled>Loading...</option> : null}
@@ -250,8 +293,22 @@ export function BudgetPage() {
                   ))}
                 </select>
                 {destinations.phase === 'error' ? (
-                  <p className="mt-2 text-xs text-rose-600">Unable to load destinations.</p>
+                  <p className="text-xs text-rose-600">Unable to load destinations.</p>
                 ) : null}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label className="label" htmlFor="budget-start">
+                  Starting location <span className="font-normal normal-case text-slate-400">(optional)</span>
+                </label>
+                <input
+                  id="budget-start"
+                  type="text"
+                  value={startingLocation}
+                  onChange={(event) => setStartingLocation(event.target.value)}
+                  placeholder="e.g. Mumbai"
+                  className="input"
+                />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -281,8 +338,8 @@ export function BudgetPage() {
                 />
               </div>
 
-              <div className="border-t border-slate-100 pt-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <div className="border-t border-slate-100 pt-5">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
                   Optional cost adjustments
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -321,10 +378,17 @@ export function BudgetPage() {
           {/* Step 2 — Stay */}
           {step === 2 ? (
             <div className="flex flex-col gap-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-slate-900">Choose your stay</h2>
+              <div className="card flex flex-wrap items-center justify-between gap-3 p-6">
+                <div className="flex flex-col gap-1">
+                  <h2 className="font-display text-base font-bold text-slate-900">
+                    Choose your stay
+                  </h2>
+                  <p className="text-sm text-slate-500">
+                    Select a hotel that fits your group size and budget.
+                  </p>
+                </div>
                 {travelers >= 1 ? (
-                  <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-700">
+                  <span className="badge badge-sky">
                     {roomsNeeded} room(s) needed for {travelers} traveler(s)
                   </span>
                 ) : null}
@@ -349,15 +413,12 @@ export function BudgetPage() {
               ) : null}
 
               {destinationId && hotels.phase === 'ready' && (hotels.data ?? []).length === 0 ? (
-                <EmptyState
-                  title="No hotels listed here yet"
-                  description="Try a different destination."
-                />
+                <EmptyState title="No hotels listed here yet" description="Try a different destination." />
               ) : null}
 
               {comparedHotels.length >= 2 ? (
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-sm font-semibold text-slate-700">Compare hotels</h3>
+                  <h3 className="font-display text-base font-bold text-slate-900">Compare hotels</h3>
                   <HotelComparison
                     hotels={comparedHotels}
                     travelers={travelers}
@@ -371,10 +432,10 @@ export function BudgetPage() {
 
               {(hotels.data ?? []).length > 0 ? (
                 <div className="flex flex-col gap-3">
-                  <h3 className="text-sm font-semibold text-slate-700">
+                  <h3 className="font-display text-base font-bold text-slate-900">
                     Available hotels
                     {compareIds.length > 0 ? (
-                      <span className="ml-2 text-xs font-normal text-slate-400">
+                      <span className="ml-2 text-sm font-normal text-slate-400">
                         · {compareIds.length}/{MAX_COMPARE_HOTELS} in comparison
                       </span>
                     ) : null}
@@ -396,20 +457,20 @@ export function BudgetPage() {
 
           {/* Step 3 — Food */}
           {step === 3 ? (
-            <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">Pick a food plan</h2>
-                <p className="mt-1 text-sm text-slate-500">
+            <div className="card flex flex-col gap-5 p-6">
+              <div className="flex flex-col gap-1">
+                <h2 className="font-display text-base font-bold text-slate-900">Pick a food plan</h2>
+                <p className="text-sm text-slate-500">
                   Plans come from the backend configuration and cover a full day of meals per
                   person.
                 </p>
               </div>
               <FoodPlanSelector foodPlans={foodPlans} selectedId={foodPlan} onSelect={setFoodPlan} />
               {foodEstimate != null && travelers >= 1 && days >= 1 ? (
-                <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+                <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600">
                   Food estimate: {travelers} travelers × {days} days ×{' '}
                   {foodPlanRate != null ? formatINR(foodPlanRate) : '—'} / person / day ≈{' '}
-                  <span className="font-semibold text-slate-900">{formatINR(foodEstimate)}</span>
+                  <span className="font-bold text-slate-900">{formatINR(foodEstimate)}</span>
                 </p>
               ) : null}
             </div>
@@ -418,17 +479,17 @@ export function BudgetPage() {
           {/* Step 4 — Attractions */}
           {step === 4 ? (
             <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-semibold text-slate-900">Choose attractions</h2>
-                  <p className="mt-1 text-sm text-slate-500">
+              <div className="card flex flex-wrap items-center justify-between gap-3 p-6">
+                <div className="flex flex-col gap-1">
+                  <h2 className="font-display text-base font-bold text-slate-900">
+                    Choose attractions
+                  </h2>
+                  <p className="text-sm text-slate-500">
                     Select as many as you like — entry fees are taken from the database.
                   </p>
                 </div>
                 {selectedAttractions.length > 0 ? (
-                  <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-700">
-                    {selectedAttractions.length} selected
-                  </span>
+                  <span className="badge badge-sky">{selectedAttractions.length} selected</span>
                 ) : null}
               </div>
 
@@ -471,9 +532,10 @@ export function BudgetPage() {
           {/* Step 5 — Trip summary */}
           {step === 5 ? (
             <div className="flex flex-col gap-6">
-              <div>
-                <h2 className="text-xl font-semibold text-slate-900">Trip summary</h2>
-                <p className="mt-1 text-slate-600">
+              <div className="flex flex-col items-start gap-1.5">
+                <span className="eyebrow text-sky-600">Almost there</span>
+                <h2 className="section-heading">Trip summary</h2>
+                <p className="text-sm text-slate-500">
                   Review your selections and remaining budget before finalizing.
                 </p>
               </div>
@@ -489,6 +551,8 @@ export function BudgetPage() {
                   selectedHotelName={selectedHotelName}
                   foodPlanName={foodPlanName}
                   foodPlanRate={foodPlanRate}
+                  finalized={selectionsFinalized}
+                  estimateLabel="Estimate — choose a stay to finalise"
                 />
               ) : (
                 <EmptyState
@@ -498,7 +562,9 @@ export function BudgetPage() {
               )}
 
               <div className="flex flex-col gap-3">
-                <h3 className="text-base font-semibold text-slate-900">Places to eat nearby</h3>
+                <h3 className="font-display text-base font-bold text-slate-900">
+                  Places to eat nearby
+                </h3>
                 {destinationId ? null : (
                   <EmptyState
                     title="No destination selected"
@@ -509,15 +575,12 @@ export function BudgetPage() {
                   <LoadingState label="Loading restaurants..." />
                 ) : null}
                 {destinationId && restaurants.phase === 'error' ? (
-                  <ErrorState
-                    message="Unable to load restaurants."
-                    onRetry={restaurants.reload}
-                  />
+                  <ErrorState message="Unable to load restaurants." onRetry={restaurants.reload} />
                 ) : null}
                 {destinationId &&
                 restaurants.phase === 'ready' &&
                 (restaurants.data ?? []).length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-8 text-center text-sm text-slate-500">
+                  <p className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-500 shadow-sm">
                     No restaurants listed for this destination yet.
                   </p>
                 ) : null}
@@ -530,17 +593,27 @@ export function BudgetPage() {
                 ) : null}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-5 py-4">
-                <p className="text-sm text-sky-800">
-                  Selections are ready. Run them through the Smart trip optimizer to find the
-                  highest-rated stay and food plan combination for your budget.
+              <div className="card gap-4 border-sky-200 bg-gradient-to-br from-sky-50 to-white p-6">
+                <p className="text-sm leading-relaxed text-sky-800">
+                  Your selections are set. Confirm to save this trip and open the AI itinerary
+                  planner — the budget above is your final estimate.
                 </p>
-                <Link
-                  to="/plan"
-                  className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sky-700"
-                >
-                  Open the optimizer
-                </Link>
+                {confirmError ? (
+                  <p className="text-sm font-medium text-rose-700">{confirmError}</p>
+                ) : null}
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleConfirm}
+                    disabled={!canConfirm}
+                    className="btn btn-primary"
+                  >
+                    {confirming ? 'Saving trip...' : 'Confirm & generate itinerary'}
+                  </button>
+                  <Link to="/plan" className="btn btn-secondary">
+                    Open the optimizer
+                  </Link>
+                </div>
               </div>
             </div>
           ) : null}
@@ -551,7 +624,7 @@ export function BudgetPage() {
               type="button"
               onClick={() => setStep((current) => Math.max(current - 1, 1))}
               disabled={step === 1}
-              className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn btn-secondary"
             >
               ← Back
             </button>
@@ -564,7 +637,7 @@ export function BudgetPage() {
                   type="button"
                   onClick={nextStep}
                   disabled={!canProceed}
-                  className="rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn btn-primary"
                 >
                   Next step →
                 </button>
@@ -587,6 +660,7 @@ export function BudgetPage() {
                 selectedHotelName={selectedHotelName}
                 foodPlanName={foodPlanName}
                 foodPlanRate={foodPlanRate}
+                estimateLabel="Live estimate"
               />
             ) : (
               <EmptyState

@@ -1,4 +1,5 @@
 import type { Attraction } from '../../types/api'
+import { formatINR } from '../../utils/format'
 import { ImageWithFallback } from '../ui/ImageWithFallback'
 
 interface AttractionCardProps {
@@ -7,37 +8,29 @@ interface AttractionCardProps {
 
 /** Attraction card shown in the "Things to Do" section. */
 export function AttractionCard({ attraction }: AttractionCardProps) {
-  const hours =
-    attraction.openingTime && attraction.closingTime
-      ? `${attraction.openingTime} — ${attraction.closingTime}`
-      : null
-
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <ImageWithFallback
-        src={attraction.image}
-        alt={attraction.name}
-        className="h-40 w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold text-slate-900">{attraction.name}</h3>
-          {attraction.category ? (
-            <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-              {attraction.category}
-            </span>
-          ) : null}
-        </div>
-        <p className="line-clamp-2 text-sm text-slate-600">{attraction.description}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
-          <p className="text-sm font-semibold text-slate-900">
-            {attraction.entryFee === 0 ? 'Free entry' : `₹${attraction.entryFee}`}
+    <article className="card card-interactive gap-3 overflow-hidden">
+      <div className="relative h-44 overflow-hidden">
+        <ImageWithFallback
+          src={attraction.image}
+          alt={attraction.name}
+          className="h-full w-full object-cover"
+        />
+        <span className="badge badge-slate absolute right-2.5 top-2.5 bg-white/90 backdrop-blur">
+          {attraction.category}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2.5 px-5 pb-5">
+        <h3 className="font-display text-lg font-bold text-slate-900">{attraction.name}</h3>
+        <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">
+          {attraction.description}
+        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-slate-700">Entry {formatINR(attraction.entryFee)}</p>
+          <p className="text-xs text-slate-500">
+            {attraction.openingTime === '00:00' ? 'Open all day' : `Open ${attraction.openingTime}–${attraction.closingTime}`}
           </p>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-            ★ {attraction.rating.toFixed(1)}
-          </span>
         </div>
-        {hours ? <p className="text-xs text-slate-500">Open {hours}</p> : null}
       </div>
     </article>
   )

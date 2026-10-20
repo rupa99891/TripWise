@@ -1,7 +1,139 @@
 @import 'tailwindcss';
 
-body {
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* The Home hero uses w-screen (100vw) full-bleed; when a vertical
+       scrollbar is present, 100vw exceeds the client width by the scrollbar
+       width. This prevents a horizontal scrollbar from appearing. */
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-sky-600 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sky-600;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable design-system classes (composed in markup, never @apply'd) */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons ---------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-xs;
+  }
+  .btn-primary {
+    @apply bg-sky-600 text-white shadow-sm shadow-sky-900/20 hover:-translate-y-px hover:bg-sky-700 hover:shadow-md hover:shadow-sky-900/25 active:translate-y-0;
+  }
+  .btn-secondary {
+    @apply border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50;
+  }
+  .btn-soft {
+    @apply bg-sky-50 text-sky-700 hover:bg-sky-100;
+  }
+  .btn-ghost {
+    @apply underline-offset-4 hover:text-slate-900 hover:underline;
+  }
+  .btn-danger {
+    @apply bg-rose-600 text-white hover:bg-rose-700;
+  }
+
+  /* Cards ------------------------------------------------------------ */
+  .card {
+    @apply flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+  .card-interactive {
+    @apply transition-all duration-200 hover:-translate-y-px hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5;
+  }
+
+  /* Badges & chips ---------------------------------------------------- */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .badge-sky {
+    @apply bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/10;
+  }
+  .badge-amber {
+    @apply bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/15;
+  }
+  .badge-emerald {
+    @apply bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/15;
+  }
+  .badge-rose {
+    @apply bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/15;
+  }
+  .badge-slate {
+    @apply bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-500/10;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600;
+  }
+
+  /* Forms ------------------------------------------------------------- */
+  .label {
+    @apply block text-[13px] font-semibold text-slate-700;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-shadow focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/15;
+  }
+  .select {
+    @apply w-full cursor-pointer appearance-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 pr-10 text-sm text-slate-900 transition-shadow focus:border-sky-500 focus:outline-none focus:ring-4 focus:ring-sky-500/15;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+  }
+
+  /* Typography --------------------------------------------------------- */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em];
+  }
+  .page-title {
+    @apply font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl;
+  }
+  .page-subtitle {
+    @apply mt-2 max-w-2xl text-base leading-relaxed text-slate-600;
+  }
+  .section-heading {
+    @apply font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1 font-semibold text-sky-600 transition-colors hover:text-sky-700;
+  }
+}
+
+/* Respect reduced-motion preferences for the subtle hover transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

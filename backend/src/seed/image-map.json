@@ -1,0 +1,587 @@
+{
+  "destination:Araku Valley": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Araku-valley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Araku Valley"
+  },
+  "attraction:Borra Caves": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Borra_caves%2C_Viskhapatnam.jpg/1280px-Borra_caves%2C_Viskhapatnam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Borra Caves"
+  },
+  "attraction:Tribal Museum": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Araku_Tribal_Museum_at_Araku_in_Andhra_Pradesh_02.jpg/1280px-Araku_Tribal_Museum_at_Araku_in_Andhra_Pradesh_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Araku Tribal Museum at Araku in Andhra Pradesh 02.jpg"
+  },
+  "attraction:Araku Coffee Plantations": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_01.jpg/1280px-Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Araku Valley coffee plantations in Ananthagiri hills in Andhra Pradesh 01.jpg"
+  },
+  "destination:Goa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/BeachFun.jpg/1280px-BeachFun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Goa"
+  },
+  "hotel:Taj Fort Aguada Resort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Dwarka_Resort_Night_Cola_Goa_Jan19_DSC00069.jpg/1280px-Dwarka_Resort_Night_Cola_Goa_Jan19_DSC00069.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Dwarka Resort Night Cola Goa Jan19 DSC00069.jpg"
+  },
+  "attraction:Calangute Beach": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sunset_at_Calangute.jpg/1280px-Sunset_at_Calangute.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Calangute"
+  },
+  "attraction:Fort Aguada": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Fort_aguada.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Fort Aguada"
+  },
+  "attraction:Basilica of Bom Jesus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/1280px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Basilica of Bom Jesus"
+  },
+  "attraction:Dudhsagar Waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Doodhsagar_Fall.jpg/1280px-Doodhsagar_Fall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Dudhsagar Falls"
+  },
+  "destination:Munnar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/1280px-Munnar_Overview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Munnar"
+  },
+  "attraction:Eravikulam National Park": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Eravikulam_National_Park_%2849444006652%29.jpg/1280px-Eravikulam_National_Park_%2849444006652%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Eravikulam National Park"
+  },
+  "attraction:Tea Museum Munnar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Munnar_Tea_Museum_-_Model_Tea_Factory_-_4.jpg/1280px-Munnar_Tea_Museum_-_Model_Tea_Factory_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Munnar Tea Museum - Model Tea Factory - 4.jpg"
+  },
+  "attraction:Top Station": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Munnar-Hills-WUS07143.jpg/1280px-Munnar-Hills-WUS07143.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Munnar-Hills-WUS07143.jpg"
+  },
+  "attraction:Mattupetty Dam": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Mattupetty_Dam.jpg/1280px-Mattupetty_Dam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Mattupetty Dam"
+  },
+  "destination:Jaipur": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1280px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Jaipur"
+  },
+  "hotel:Rambagh Palace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg/1280px-Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Rambagh Palace"
+  },
+  "attraction:Amber Fort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/1280px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Amber Fort"
+  },
+  "attraction:Hawa Mahal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1280px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Hawa Mahal"
+  },
+  "attraction:City Palace Jaipur": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg/1280px-Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "City Palace, Jaipur"
+  },
+  "attraction:Jantar Mantar Jaipur": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Jantar_Mantar_at_Jaipur.jpg/1280px-Jantar_Mantar_at_Jaipur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Jantar Mantar, Jaipur"
+  },
+  "destination:Manali": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Manali_City.jpg/1280px-Manali_City.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Manali"
+  },
+  "attraction:Solang Valley": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Solang_Valley_%2CManali%2C_Himachal_Pardes%2C_India.JPG/1280px-Solang_Valley_%2CManali%2C_Himachal_Pardes%2C_India.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Solang Valley"
+  },
+  "attraction:Hidimba Devi Temple": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hidimba_Devi_Temple_-_North-east_View_-_Manali_2014-05-11_2648-2649.TIF/lossy-page1-1280px-Hidimba_Devi_Temple_-_North-east_View_-_Manali_2014-05-11_2648-2649.TIF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Hidimba Devi Temple"
+  },
+  "attraction:Rohtang Pass": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kullu_Valley_from_Rohtang_Pass%2C_India.jpg/1280px-Kullu_Valley_from_Rohtang_Pass%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Rohtang Pass"
+  },
+  "attraction:Old Manali Village": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Village_houses_and_fields_in_Himachal_Pradesh%2C_India_with_hills_in_the_background.jpg/1280px-Village_houses_and_fields_in_Himachal_Pradesh%2C_India_with_hills_in_the_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Village houses and fields in Himachal Pradesh, India with hills in the background.jpg"
+  },
+  "destination:Hyderabad": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg/1280px-Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Hyderabad"
+  },
+  "hotel:Taj Falaknuma Palace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Falaknuma_Palace_01.jpg/1280px-Falaknuma_Palace_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Falaknuma Palace"
+  },
+  "attraction:Charminar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/1280px-Charminar_Hyderabad_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Charminar"
+  },
+  "attraction:Golconda Fort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Golconda_Fort_005.jpg/1280px-Golconda_Fort_005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Golconda"
+  },
+  "attraction:Hussain Sagar Lake": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Aerial_view_of_Hussain_Sagar_from_Bansalipet.jpg/1280px-Aerial_view_of_Hussain_Sagar_from_Bansalipet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Hussain Sagar"
+  },
+  "attraction:Salar Jung Museum": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg/1280px-Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Salar Jung Museum"
+  },
+  "destination:Ooty": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ooty_lake.jpg/1280px-Ooty_lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Ooty"
+  },
+  "attraction:Ooty Botanical Gardens": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG/1280px-Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Ooty Botanical Gardens"
+  },
+  "attraction:Ooty Lake": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ooty_Lake_in_Tamil_Nadu_04.jpg/1280px-Ooty_Lake_in_Tamil_Nadu_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Ooty Lake"
+  },
+  "attraction:Doddabetta Peak": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Panoramic_view_of_Doddabetta_peak_with_the_telescope_house.jpg/1280px-Panoramic_view_of_Doddabetta_peak_with_the_telescope_house.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Panoramic view of Doddabetta peak with the telescope house.jpg"
+  },
+  "attraction:Nilgiri Mountain Railway": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/NMR_train_at_Ketti_05-02-26_75.jpeg/1280px-NMR_train_at_Ketti_05-02-26_75.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Nilgiri Mountain Railway"
+  },
+  "attraction:Rose Garden": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Government_Rose_Garden%2C_Ooty%2C_Tamil_Nadu%2C_India.jpg/1280px-Government_Rose_Garden%2C_Ooty%2C_Tamil_Nadu%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Government Rose Garden, Ooty"
+  },
+  "destination:Varanasi": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg/1280px-Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Varanasi"
+  },
+  "attraction:Kashi Vishwanath Temple": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Kashi_Vishwanath.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Kashi Vishwanath Temple"
+  },
+  "attraction:Dashashwamedh Ghat & Ganga Aarti": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Dasaswamedh_ghat-varanasi_india-andres_larin.jpg/1280px-Dasaswamedh_ghat-varanasi_india-andres_larin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Dashashwamedh Ghat"
+  },
+  "attraction:Sarnath": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site%2C_Sarnath.jpg/1280px-Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site%2C_Sarnath.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Sarnath"
+  },
+  "attraction:Assi Ghat": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Assi_Ghat_Varanasi_morning_Aarti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Assi Ghat"
+  },
+  "attraction:Banaras Hindu University": {
+    "url": "https://upload.wikimedia.org/wikipedia/en/2/21/Institute_Of_Medical_Sciences_BHU.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Banaras Hindu University"
+  },
+  "destination:Rishikesh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Trayambakeshwar_Temple_VK.jpg/1280px-Trayambakeshwar_Temple_VK.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Rishikesh"
+  },
+  "attraction:Laxman Jhula": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg/1280px-Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Lakshman Jhula"
+  },
+  "attraction:Triveni Ghat Ganga Aarti": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Triveni_Ghat_Krishna_Arjun_Rath.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Triveni Ghat"
+  },
+  "attraction:Parmarth Niketan Ashram": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Parmarth.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Parmarth Niketan"
+  },
+  "destination:Mysore": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Mysuru_Montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "source": "wikipedia",
+    "title": "Mysore"
+  },
+  "attraction:Mysore Palace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/1280px-Mysore_Palace_Morning.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Mysore Palace"
+  },
+  "attraction:Chamundi Hill Temple": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Mysore_-_Chamundeshwari_Temple_2.jpg/1280px-Mysore_-_Chamundeshwari_Temple_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Mysore - Chamundeshwari Temple 2.jpg"
+  },
+  "attraction:Brindavan Gardens": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Brindavan_Gardens.JPG/1280px-Brindavan_Gardens.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Brindavan Gardens"
+  },
+  "attraction:Mysore Zoo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Entrance_of_Mysore_Zoo.jpg/1280px-Entrance_of_Mysore_Zoo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "Mysore Zoo"
+  },
+  "attraction:St. Philomena's Church": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/India_-_St._Philomena%27s_Church_02.jpg/1280px-India_-_St._Philomena%27s_Church_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "source": "wikipedia",
+    "title": "St. Philomena's Church, Mysore"
+  },
+  "hotel:Mayuri Resorts": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Panorama_from_Paithal_Hill_Resort_%2816145588747%29.jpg/1280px-Panorama_from_Paithal_Hill_Resort_%2816145588747%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Panorama from Paithal Hill Resort (16145588747).jpg"
+  },
+  "hotel:Araku Valley Retreat": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Nature_resort%2C_club_Mahindra_in_jaipur.jpg/1280px-Nature_resort%2C_club_Mahindra_in_jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Nature resort, club Mahindra in jaipur.jpg"
+  },
+  "hotel:Green Valley Cottage": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Cottage_%2838683890955%29.jpg/1280px-Cottage_%2838683890955%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Cottage (38683890955).jpg"
+  },
+  "restaurant:Andhra Spice Diner": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Uggani_with_Mirchi_Bhajji_from_Nandyal_District%2C_Andhra_Pradesh.jpg/1280px-Uggani_with_Mirchi_Bhajji_from_Nandyal_District%2C_Andhra_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Uggani with Mirchi Bhajji from Nandyal District, Andhra Pradesh.jpg"
+  },
+  "restaurant:Tribal Roots Cafe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/South_indian_meals_24.jpg/1280px-South_indian_meals_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:South indian meals 24.jpg"
+  },
+  "restaurant:Hilltop Bistro": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Pasta_tofu_dish_%2846757280821%29.jpg/1280px-Pasta_tofu_dish_%2846757280821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Pasta tofu dish (46757280821).jpg"
+  },
+  "attraction:Chaparai Waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Manasa_Teertham_Waterfalls_Near_Talakona.jpg/1280px-Manasa_Teertham_Waterfalls_Near_Talakona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Manasa Teertham Waterfalls Near Talakona.jpg"
+  },
+  "hotel:Beach Palms Resort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/DALLAS_BEACH_RESORTS_GOA.jpg/1280px-DALLAS_BEACH_RESORTS_GOA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:DALLAS BEACH RESORTS GOA.jpg"
+  },
+  "hotel:Jungle Beach Resort": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sunset_Southeast_Mahabalipuram_India_Sep24_A7CR_03035.jpg/1280px-Sunset_Southeast_Mahabalipuram_India_Sep24_A7CR_03035.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Sunset Southeast Mahabalipuram India Sep24 A7CR 03035.jpg"
+  },
+  "hotel:Backpackers Heaven Goa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/SRMPS_-_Hostel_Room.jpg/1280px-SRMPS_-_Hostel_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:SRMPS - Hostel Room.jpg"
+  },
+  "restaurant:Fisherman's Wharf": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Goan_typical_meal_--_fish%2C_curry_and_rice_4.jpg/1280px-Goan_typical_meal_--_fish%2C_curry_and_rice_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Goan typical meal -- fish, curry and rice 4.jpg"
+  },
+  "restaurant:Vinayak Family Restaurant": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Goan_Poee.jpg/1280px-Goan_Poee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Goan Poee.jpg"
+  },
+  "restaurant:Cafe Chora": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Peanut_Crispy_and_Iced_Latte_-_The_Wildflower_Cafe_2025-08-26.jpg/1280px-Peanut_Crispy_and_Iced_Latte_-_The_Wildflower_Cafe_2025-08-26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Peanut Crispy and Iced Latte - The Wildflower Cafe 2025-08-26.jpg"
+  },
+  "hotel:The Leaf Munnar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Is_that_our_resort_on_the_hill%3F_%2828561884485%29.jpg/1280px-Is_that_our_resort_on_the_hill%3F_%2828561884485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Is that our resort on the hill? (28561884485).jpg"
+  },
+  "hotel:Saj Cliff House": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Cottages_at_Dalhousie.jpg/1280px-Cottages_at_Dalhousie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Cottages at Dalhousie.jpg"
+  },
+  "hotel:Tea Nest Munnar": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/A_cottage_close_to_Glenmorgan_Tea_estate%2C_Ooty.jpg/1280px-A_cottage_close_to_Glenmorgan_Tea_estate%2C_Ooty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:A cottage close to Glenmorgan Tea estate, Ooty.jpg"
+  },
+  "restaurant:Saravana Bhavan Veg Restaurant": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Sambar_idli-vada.jpg/1280px-Sambar_idli-vada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Sambar idli-vada.jpg"
+  },
+  "restaurant:Rapsy Restaurant": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Kerala_porotta_with_chicken_roast.jpg/1280px-Kerala_porotta_with_chicken_roast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Kerala porotta with chicken roast.jpg"
+  },
+  "restaurant:East End Restaurant": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Vegetarian_Kerala_Thali.JPG/1280px-Vegetarian_Kerala_Thali.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Vegetarian Kerala Thali.JPG"
+  },
+  "attraction:Attukad Waterfalls": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Attukadu_Waterfalls_%2828145870673%29.jpg/1280px-Attukadu_Waterfalls_%2828145870673%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Attukadu Waterfalls (28145870673).jpg"
+  },
+  "hotel:Virasat Heritage Hotel": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg/1280px-Courtyard_of_the_Ranthambhore_Heritage_Haveli_Hotel_%2854364280395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Courtyard of the Ranthambhore Heritage Haveli Hotel (54364280395).jpg"
+  },
+  "hotel:Umaid Bhawan Heritage Hotel": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/20191210_Umaid_Bhawan_Palace%2C_Jodhpur%2C_1326_7977.jpg/1280px-20191210_Umaid_Bhawan_Palace%2C_Jodhpur%2C_1326_7977.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:20191210 Umaid Bhawan Palace, Jodhpur, 1326 7977.jpg"
+  },
+  "restaurant:Chokhi Dhani": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Churana_Dal_Bati.jpg/1280px-Churana_Dal_Bati.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Churana Dal Bati.jpg"
+  },
+  "restaurant:LMB (Laxmi Misthan Bhandar)": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Rajasthani_Ghevar_Sweet_making_inside_a_street_stall_in_Kolkata%2C_India.jpg/1280px-Rajasthani_Ghevar_Sweet_making_inside_a_street_stall_in_Kolkata%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Rajasthani Ghevar Sweet making inside a street stall in Kolkata, India.jpg"
+  },
+  "restaurant:Suvarna Mahal": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Royal_Rajasthani_Thali_at_Suvarna_Mahal%2C_Ram_Bagh_Hotel%2C_Jaipur.jpg/1280px-Royal_Rajasthani_Thali_at_Suvarna_Mahal%2C_Ram_Bagh_Hotel%2C_Jaipur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Royal Rajasthani Thali at Suvarna Mahal, Ram Bagh Hotel, Jaipur.jpg"
+  },
+  "hotel:Solang Valley Resorts": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Bir_Billing_Hotels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "commons",
+    "title": "File:Bir Billing Hotels.jpg"
+  },
+  "hotel:Zostel Manali": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Loft_109_Backpackers_Hostel.jpg/1280px-Loft_109_Backpackers_Hostel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Loft 109 Backpackers Hostel.jpg"
+  },
+  "hotel:The Orchard Greens": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Mount_Mist_Resort_Mountain_Econy_Nilgiris_Nov24_A7CR_05198.jpg/1280px-Mount_Mist_Resort_Mountain_Econy_Nilgiris_Nov24_A7CR_05198.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Mount Mist Resort Mountain Econy Nilgiris Nov24 A7CR 05198.jpg"
+  },
+  "restaurant:Johnson's Cafe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Seafood_Sizzler_-_Fifteen_Candolim_-_Goa_-_IMG_3841-52.jpg/1280px-Seafood_Sizzler_-_Fifteen_Candolim_-_Goa_-_IMG_3841-52.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Seafood Sizzler - Fifteen Candolim - Goa - IMG 3841-52.jpg"
+  },
+  "restaurant:The Lazy Dog Lounge": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Pizza_baking_in_Wood-fired_oven.jpg/1280px-Pizza_baking_in_Wood-fired_oven.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Pizza baking in Wood-fired oven.jpg"
+  },
+  "restaurant:Cafe 1947": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Interior_of_Clifton_Road_Coffee%2C_Clifton_Road%2C_Worthing_2026-03-17.jpg/1280px-Interior_of_Clifton_Road_Coffee%2C_Clifton_Road%2C_Worthing_2026-03-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Interior of Clifton Road Coffee, Clifton Road, Worthing 2026-03-17.jpg"
+  },
+  "attraction:Jogini Waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Prateekjain7792%2C_Jogini_Mata_Temple_near_Jogini_Waterfall.jpg/1280px-Prateekjain7792%2C_Jogini_Mata_Temple_near_Jogini_Waterfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Prateekjain7792, Jogini Mata Temple near Jogini Waterfall.jpg"
+  },
+  "hotel:ITC Kohenur": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Swimming_pool_and_main_building_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/1280px-Swimming_pool_and_main_building_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Swimming pool and main building of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg"
+  },
+  "hotel:OYO Townhouse Begumpet": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/KTDC_Tamarind_Hotel_in_Kollam_city%2C_Jan_2020.jpg/1280px-KTDC_Tamarind_Hotel_in_Kollam_city%2C_Jan_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:KTDC Tamarind Hotel in Kollam city, Jan 2020.jpg"
+  },
+  "restaurant:Paradise Biryani": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Hyderabadi_Dum_Ki_Biryani.JPG/1280px-Hyderabadi_Dum_Ki_Biryani.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Hyderabadi Dum Ki Biryani.JPG"
+  },
+  "restaurant:Chutneys": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Idli%2C_Sambhar%2C_Chutney_and_Mango_Shake.jpg/1280px-Idli%2C_Sambhar%2C_Chutney_and_Mango_Shake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Idli, Sambhar, Chutney and Mango Shake.jpg"
+  },
+  "restaurant:Bawarchi RTC X Roads": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chicken_Dum_Biryani_03.jpg/1280px-Chicken_Dum_Biryani_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Chicken Dum Biryani 03.jpg"
+  },
+  "hotel:Savoy Hotel Ooty": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Glenview_Hotel_in_Coonoor%2C_Tamil_Nadu_%28c._1888%29.jpg/1280px-Glenview_Hotel_in_Coonoor%2C_Tamil_Nadu_%28c._1888%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Glenview Hotel in Coonoor, Tamil Nadu (c. 1888).jpg"
+  },
+  "hotel:Stern's Resort Breeks": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Colonial_Cottage_Tonga_Road_Ooty_May25_A7CR_05576.jpg/1280px-Colonial_Cottage_Tonga_Road_Ooty_May25_A7CR_05576.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Colonial Cottage Tonga Road Ooty May25 A7CR 05576.jpg"
+  },
+  "hotel:Hotel Lakeview": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Uda%C3%AFpur-VPL_12-Jag_Niwas-City_Palace-20131013.jpg/1280px-Uda%C3%AFpur-VPL_12-Jag_Niwas-City_Palace-20131013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Udaïpur-VPL 12-Jag Niwas-City Palace-20131013.jpg"
+  },
+  "restaurant:Earl's Secret Tea Room": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Saint_Peter_Port_-_Afternoon_cream_tea_20260806.jpg/1280px-Saint_Peter_Port_-_Afternoon_cream_tea_20260806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Saint Peter Port - Afternoon cream tea 20260806.jpg"
+  },
+  "restaurant:Shinkows": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Manchurian.jpg/1280px-Manchurian.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Manchurian.jpg"
+  },
+  "restaurant:Kumar's Cafe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Masala_Dosa_from_North_India.JPG/1280px-Masala_Dosa_from_North_India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Masala Dosa from North India.JPG"
+  },
+  "hotel:BrijRama Palace": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Brijrama_Palace%2C_Varanasi.jpg/1280px-Brijrama_Palace%2C_Varanasi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Brijrama Palace, Varanasi.jpg"
+  },
+  "hotel:Hotel Alka": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Room_view_from_hotel_drifters_in_old_manali.jpg/1280px-Room_view_from_hotel_drifters_in_old_manali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Room view from hotel drifters in old manali.jpg"
+  },
+  "hotel:Aashraya Inn": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Hyderabad_Hotel_%2820_May_2016%29.jpg/1280px-Hyderabad_Hotel_%2820_May_2016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Hyderabad Hotel (20 May 2016).jpg"
+  },
+  "restaurant:Keshari's Diner": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/%279%27_A_Thali%2C_meal_served_in_India.jpg/1280px-%279%27_A_Thali%2C_meal_served_in_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:'9' A Thali, meal served in India.jpg"
+  },
+  "restaurant:Shree Cafe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Kachori-1.jpg/1280px-Kachori-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Kachori-1.jpg"
+  },
+  "restaurant:Baba Thali House": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Vegetarian_Thali_from_Kolkata_6.jpg/1280px-Vegetarian_Thali_from_Kolkata_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Vegetarian Thali from Kolkata 6.jpg"
+  },
+  "hotel:Aloha on the Ganges": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Riverside_Casino_%2852230764164%29.jpg/1280px-Riverside_Casino_%2852230764164%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Riverside Casino (52230764164).jpg"
+  },
+  "hotel:Toast & Tents": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Glamping_knezicky.jpg/1280px-Glamping_knezicky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Glamping knezicky.jpg"
+  },
+  "hotel:Zostel Rishikesh": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/The_Legacy_by_2go4_City_Center_common_area_photosphere.jpg/1280px-The_Legacy_by_2go4_City_Center_common_area_photosphere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:The Legacy by 2go4 City Center common area photosphere.jpg"
+  },
+  "restaurant:Chotiwala Restaurant": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/North_Indian_veg_thali.jpg/1280px-North_Indian_veg_thali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:North Indian veg thali.jpg"
+  },
+  "restaurant:The Ganga View Cafe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Starbucks_Eagles_Landing.jpg/1280px-Starbucks_Eagles_Landing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Starbucks Eagles Landing.jpg"
+  },
+  "restaurant:Freedom Cafe": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Paratha_from_Narathiwas%2C_Thailand.jpg/1280px-Paratha_from_Narathiwas%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Paratha from Narathiwas, Thailand.jpg"
+  },
+  "attraction:White Water Rafting (Brahmapuri)": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Rafting_in_the_Ganga%2C_Rishikesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "commons",
+    "title": "File:Rafting in the Ganga, Rishikesh.jpg"
+  },
+  "attraction:Neer Garh Waterfall": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Neer_Garh_Waterfall.jpg/1280px-Neer_Garh_Waterfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Neer Garh Waterfall.jpg"
+  },
+  "hotel:Royal Orchid Metropole": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Livorno_-_Hotel_Palazzo_-_2025-09-29_20-09-38_001.jpg/1280px-Livorno_-_Hotel_Palazzo_-_2025-09-29_20-09-38_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Livorno - Hotel Palazzo - 2025-09-29 20-09-38 001.jpg"
+  },
+  "hotel:Sandesh The Prince": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Shiv_vilas.jpg/1280px-Shiv_vilas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Shiv vilas.jpg"
+  },
+  "hotel:Hotel Ritz Mysore": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Hotel_Ravi_Mayur.JPG/1280px-Hotel_Ravi_Mayur.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Hotel Ravi Mayur.JPG"
+  },
+  "restaurant:Hotel RRR": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Family_Meal_of_Roasted_Chicken_with_Biryani_Rice_from_Why_Chicken_%282024-12-31%29.jpg/1280px-Family_Meal_of_Roasted_Chicken_with_Biryani_Rice_from_Why_Chicken_%282024-12-31%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Family Meal of Roasted Chicken with Biryani Rice from Why Chicken (2024-12-31).jpg"
+  },
+  "restaurant:Vinayaka Mylari": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Dosa_%28Plain%29.jpg/1280px-Dosa_%28Plain%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Dosa (Plain).jpg"
+  },
+  "restaurant:Gufha Restaurant": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Sizzler_Restaurant_Rockhampton.jpg/1280px-Sizzler_Restaurant_Rockhampton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "commons",
+    "title": "File:Sizzler Restaurant Rockhampton.jpg"
+  }
+}

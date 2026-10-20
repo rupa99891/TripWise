@@ -8,11 +8,7 @@ interface BudgetBadgeProps {
 export function BudgetBadge({ remaining }: BudgetBadgeProps) {
   const over = remaining < 0
   const exact = remaining === 0
-  const tone = over
-    ? 'bg-rose-100 text-rose-700'
-    : exact
-      ? 'bg-amber-100 text-amber-700'
-      : 'bg-emerald-100 text-emerald-700'
+  const tone = over ? 'badge-rose' : exact ? 'badge-amber' : 'badge-emerald'
   const label = over
     ? `Over budget by ${formatINR(Math.abs(remaining))}`
     : exact
@@ -20,7 +16,11 @@ export function BudgetBadge({ remaining }: BudgetBadgeProps) {
       : `Within budget · ${formatINR(remaining)} to spare`
 
   return (
-    <span className={`inline-flex self-start rounded-full px-3 py-1 text-sm font-semibold ${tone}`}>
+    <span className={`badge self-start ${tone}`}>
+      <span
+        aria-hidden="true"
+        className={`h-1.5 w-1.5 rounded-full ${over ? 'bg-rose-500' : exact ? 'bg-amber-500' : 'bg-emerald-500'}`}
+      />
       {label}
     </span>
   )
